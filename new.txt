@@ -61,3 +61,90 @@ cp-31 (1200 - q20)
 
 // -----------------------------------------------
 // ceil(A/B) = (A+B-1) / B
+
+
+// -----------------------------------------------
+// DSU (Disjoint set Union)
+
+unordered_map<int, int> parent;
+unordered_map<int, int> sz;
+
+for all parent[x] = x; and sz[x] = 1;
+
+    // find function
+    int find(int x) {
+        if (parent[x] == x) {
+            return x;
+        }
+
+        return parent[x] = find(parent[x]);
+    }
+
+    // Merge two groups using union by size
+    bool unite(int a, int b) {
+        int p1 = find(a);
+        int p2 = find(b);
+
+        if (p1 == p2) {
+            return false;
+        }
+
+        if (sz[p1] < sz[p2]) {
+            swap(p1, p2);
+        }
+
+        parent[p2] = p1;
+        sz[p1] += sz[p2];
+
+        return true;
+    }
+
+
+// -----------------------------------------------------------------
+Segment Treee ( solve range queries )
+
+parent node [left to right] - i;
+left child  [left to min]- 2*i+1;
+right child [mid+1 to right]- 2*i + 2;
+
+if completely lies in this range --> return the res;
+if do not lies                   --> return INT_MIN;
+if overlap                       --> go futher down in both dir;
+
+
+vector<int> arr(n);
+vector<int> seg(n);
+
+void build(int idx, int low, int high){
+    if (low==high){
+        seg[low] = arr[idx];
+        return;
+    }
+
+    int mid = low + (high-low)/2;
+    build(2*idx+1, low, mid);
+    build(2*idx+2, mid+1, high);
+
+    seg[idx] = max(seg[2*idx+1], seg[2*idx+2]);
+    return;
+}
+
+int query(int idx, int low, int high, int l, int r){
+    int mid = low + (high-low)/2;
+
+    if (high <= l || r <= low){    
+        return INT_MIN;
+    } else if (high <= l && low >= r){  // completely inside
+        return seg[idx];
+    } else {
+        int left = query(2*idx+1, low, mid, l, r);
+        int right =query(2*idx+2, mid+1, high, l, r);
+        return min(left, right);
+    }
+}
+
+int main(){
+    ....
+    build(0, 0, n-1);
+    ....
+}

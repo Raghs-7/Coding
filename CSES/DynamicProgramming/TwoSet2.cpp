@@ -11,6 +11,8 @@ const ll M = 1e9 + 7;
 // notchoose = dp[idx+1][target]
 // dp[idx][target] = max(choose, notchoose)
 
+// dp[idx][target] = max(dp[idx+1][target], dp[idx+1][target-arr[idx]]
+
 int main(){
 
     ll n;
